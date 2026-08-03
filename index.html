@@ -15,6 +15,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
     
+    <!-- html2canvas (must load BEFORE html2pdf) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
     <!-- HTML2PDF for PDF Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
@@ -757,7 +760,7 @@
 
     <!-- APPLICATION JAVASCRIPT LOGIC -->
     <script>
-        var DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvzDtemIqKSV75z-eMW7I-N_2NdT0tDCoYz2xGqABCFtooPcXu-IvNp6sD2Pazd4CH/exec";
+        var DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6IxdLokR3rj5Zbw9ascsfP7hHFjEJFUS5lvtz2_WhqwmRCtfLoBHHPdueMJDUSzjr/exec";
 
         var USER_PASSWORDS = {
             "Admin": "admin@0017",
@@ -1494,7 +1497,7 @@
             table.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> Searching Google Sheet...</td></tr>`;
 
             try {
-                const res = await fetch(`${getScriptUrl()}?designNo=${encodeURIComponent(q)}`);
+                const res = await fetch(`${getScriptUrl()}?action=searchDesign&designNo=${encodeURIComponent(q)}`);
                 const results = await res.json();
 
                 if (results.length === 0) {
