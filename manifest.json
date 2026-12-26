@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "WA Bulk Auto Sender iOS (v12)",
+  "version": "2.4",
+  "description": "WhatsApp Web bulk automation with fast file send, iOS UI, group references, and web app trigger bridge",
+  "permissions": ["activeTab", "scripting", "tabs", "storage"],
+  "host_permissions": ["https://web.whatsapp.com/*", "http://localhost/*", "http://127.0.0.1/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["content.js"]
+    },
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*", "https://*/*"],
+      "js": ["webapp_bridge.js"]
+    }
+  ]
+}

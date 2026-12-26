@@ -1,0 +1,4 @@
+Phone,Name,Invoice,Amount,Group,FileName
+919876543210,Rahul,INV-101,500,,INV-101.pdf
+919876543211,Amit,INV-102,900,,receipt_amit.jpg
+,Team Accounts,INV-101-102,1400,Accounts Broadcast,
